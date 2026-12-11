@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="EVCTTC by MBIM — Electric vehicle conversion, technical training and EV support in Ethiopia.">
+<title>EVCTTC | MBIM</title>
+<style>
+:root{--p:#0b5e3b;--pd:#063b25;--a:#f59e0b;--bg:#f8fafc;--t:#1e293b;--m:#64748b;--c:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--t);line-height:1.6}
+header{background:var(--pd);color:#fff;padding:.9rem 5%;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px #0003}
+.logo{font-size:1.2rem;font-weight:700}.logo span{color:var(--a)}
+nav{display:flex;flex-wrap:wrap;gap:.35rem}
+nav a{color:#fff;text-decoration:none;margin:0 .35rem;font-size:.9rem;font-weight:500}
+nav a:hover{color:var(--a)}
+.lbtn{background:var(--a);color:#000;border:0;padding:.45rem .9rem;border-radius:6px;font-weight:700;cursor:pointer}
+.hero{background:linear-gradient(135deg,var(--pd),var(--p));color:#fff;padding:3.5rem 5%;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:2rem;align-items:center}
+.badge{display:inline-block;background:#f59e0b33;color:#fcd34d;border:1px solid var(--a);padding:.25rem .75rem;border-radius:20px;font-size:.8rem;margin-bottom:.7rem;font-weight:600}
+.hero h1{font-size:clamp(1.5rem,3vw,2rem);margin-bottom:.9rem;line-height:1.3}
+.hero p{font-size:1rem;margin-bottom:1.3rem;opacity:.93}
+.btn{display:inline-block;padding:.7rem 1.3rem;border-radius:6px;text-decoration:none;font-weight:600;margin:0 .5rem .5rem 0}
+.bp{background:var(--a);color:#000}.bo{border:2px solid #fff;color:#fff}
+.hero img,.mbox img,.mgrid img{width:100%;border-radius:10px;box-shadow:0 8px 20px #0003;background:#fff;object-fit:cover}
+.stats{background:#fff;padding:1.4rem 5%;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;text-align:center;border-bottom:1px solid #e2e8f0}
+.stats h3{color:var(--p);font-size:1.4rem}.stats p{color:var(--m);font-size:.85rem}
+section{padding:3rem 5%}
+h2.st{text-align:center;font-size:1.65rem;color:var(--pd);margin-bottom:.4rem}
+p.ss{text-align:center;color:var(--m);max-width:720px;margin:0 auto 2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:1.4rem}
+.card{background:var(--c);padding:1.5rem;border-radius:10px;box-shadow:0 4px 12px #0000000f;border-top:4px solid var(--p)}
+.card h3{color:var(--pd);margin-bottom:.5rem;font-size:1.08rem}
+.mbox{max-width:960px;margin:0 auto 1.8rem;text-align:center}
+.mgrid{max-width:1060px;margin:0 auto 1.8rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:1.4rem;align-items:center}
+.placeholder{min-height:180px;display:grid;place-items:center;background:#dbeafe;color:#1e3a8a;border-radius:10px;padding:1rem;text-align:center}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 4px 12px #0000000f;margin-top:1.2rem;min-width:650px}
+th,td{padding:.85rem 1rem;text-align:left;border-bottom:1px solid #e2e8f0;font-size:.9rem}
+th{background:var(--pd);color:#fff}
+.cwrap{max-width:1020px;margin:0 auto;background:var(--c);border-radius:12px;box-shadow:0 6px 20px #00000012;padding:1.8rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1.8rem;border-top:5px solid var(--a)}
+.cin label,.fcard label{display:block;font-weight:600;color:var(--pd);margin-bottom:.3rem;font-size:.9rem}
+.cin input,.cin select,form input,form select,form textarea{width:100%;padding:.65rem .8rem;margin-bottom:.85rem;border:1px solid #cbd5e1;border-radius:6px;font:inherit;font-size:.93rem}
+.cin input[type=range]{padding:0;accent-color:var(--p);cursor:pointer}
+.rh{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.rv{background:#eef2f6;color:var(--pd);font-weight:700;padding:.15rem .55rem;border-radius:4px;font-size:.85rem}
+.cres{background:linear-gradient(135deg,var(--pd),var(--p));color:#fff;border-radius:10px;padding:1.5rem;display:flex;flex-direction:column;justify-content:space-between}
+.rbox{background:#ffffff1a;padding:.9rem;border-radius:8px;margin-bottom:.8rem;border-left:4px solid var(--a)}
+.rbox span.lbl{display:block;font-size:.83rem;opacity:.92}
+.rbox strong.amt{font-size:1.45rem;color:#fcd34d}
+.rcmp{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:.3rem;font-size:.86rem}
+.rcmp div{background:#0003;padding:.65rem;border-radius:6px}
+.cnote{font-size:.76rem;opacity:.85;margin-top:.7rem}
+.fgrid{max-width:1100px;margin:0 auto 2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1.8rem}
+.fcard{background:var(--c);padding:1.8rem;border-radius:12px;box-shadow:0 4px 15px #00000012;border-top:5px solid var(--p)}
+.fcard.sc{border-top-color:var(--a)}
+.fcard h3{color:var(--pd);margin-bottom:.35rem;font-size:1.18rem}
+.fcard p.fd{color:var(--m);font-size:.88rem;margin-bottom:1.1rem}
+form button{background:var(--p);color:#fff;border:0;padding:.8rem;border-radius:6px;font-size:.98rem;font-weight:700;cursor:pointer;width:100%}
+.sc form button{background:var(--a);color:#000}
+.mbim-promo{max-width:1100px;margin:0 auto 2rem;background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;border-radius:12px;padding:1.8rem 2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem;border-left:6px solid var(--a);box-shadow:0 8px 22px #0002}
+.mbim-promo h3{color:#fcd34d;font-size:1.22rem;margin-bottom:.4rem}
+.mbim-promo p{font-size:.93rem;opacity:.92;max-width:680px}
+.cbar{max-width:1100px;margin:0 auto;background:#fff;padding:1.6rem 1.8rem;border-radius:12px;box-shadow:0 4px 15px #00000012;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.2rem}
+.cbar p{margin-bottom:.4rem;font-size:.93rem}
+.abtns{display:flex;flex-wrap:wrap;gap:.55rem}
+.abtns a,.fchat a{display:inline-flex;align-items:center;gap:6px;color:#fff;padding:.55rem 1rem;border-radius:6px;text-decoration:none;font-size:.88rem;font-weight:600}
+.bc{background:var(--p)}.bw{background:#25D366}.bt{background:#0088cc}
+details{background:#fff;padding:.95rem 1.2rem;border-radius:8px;margin-bottom:.75rem;box-shadow:0 2px 6px #0000000d}
+summary{font-weight:700;color:var(--pd);cursor:pointer}details p{margin-top:.55rem}
+footer{background:var(--pd);color:#e2e8f0;text-align:center;padding:1.5rem 5% 2rem;font-size:.88rem}
+.fchat{position:fixed;bottom:16px;right:16px;display:flex;flex-direction:column;gap:8px;z-index:99}
+.fchat a{border-radius:50px;box-shadow:0 4px 12px #0004}
+.en{display:none}body.lang-en .am{display:none}body.lang-en .en{display:block}body.lang-en span.en,body.lang-en a.en{display:inline}
+.note{font-size:.82rem;color:var(--m);margin-top:1rem}
+@media(max-width:650px){header{position:relative}nav{width:100%}nav a{font-size:.82rem}.hero{padding:2.4rem 5%}section{padding:2.4rem 5%}.cwrap{padding:1rem}.fcard{padding:1.2rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">EVCTTC <span>| MBIM</span></div>
+  <nav>
+    <a href="#services" class="am">አገልግሎቶች</a><a href="#services" class="en">Services</a>
+    <a href="#kits" class="am">የኪት ዓይነቶች</a><a href="#kits" class="en">EV Kits</a>
+    <a href="#calculator" class="am">ቁጠባ ማስያ</a><a href="#calculator" class="en">Calculator</a>
+    <a href="#training" class="am">ስልጠና</a><a href="#training" class="en">Training</a>
+    <a href="#register" class="am">ምዝገባ</a><a href="#register" class="en">Register</a>
+    <a href="#faq" class="am">ጥያቄና መልስ</a><a href="#faq" class="en">FAQ</a>
+  </nav>
+  <button class="lbtn" onclick="toggleLang()" id="langToggle">English</button>
+</header>
+
+<main>
+<div class="hero">
+  <div>
+    <div class="badge am">የኢትዮጵያ የEV ለውጥና የቴክኒክ ስልጠና ተነሳሽነት</div>
+    <div class="badge en">Ethiopian EV Conversion & Technical Training Initiative</div>
+    <h1 class="am">የኢትዮጵያ የኤሌክትሪክ ተሽከርካሪ መለወጫ እና የቴክኒክ ማሰልጠኛ ማዕከል (EVCTTC)</h1>
+    <h1 class="en">Ethiopian Electric Vehicle Conversion & Technical Training Center (EVCTTC)</h1>
+    <p class="am">በነዳጅ የሚሰሩ ተሽከርካሪዎችን ወደ ኤሌክትሪክ ለመቀየር፣ የEV ጥገናና ምርመራ ለማቅረብ፣ እንዲሁም የኢትዮጵያን የEV ቴክኒክ ባለሙያዎች ለማሰልጠን የተዘጋጀ የMBIM ፕሮጀክት።</p>
+    <p class="en">An MBIM initiative focused on converting suitable fuel vehicles to electric, providing EV diagnostics and maintenance, and developing Ethiopia’s EV technical workforce.</p>
+    <a href="#client-form" class="btn bp am">የተሽከርካሪ መለወጫ ይጠይቁ</a><a href="#client-form" class="btn bp en">Request Vehicle Conversion</a>
+    <a href="#student-form" class="btn bo am">ለስልጠና ይመዝገቡ</a><a href="#student-form" class="btn bo en">Register for Training</a>
+  </div>
+  <div class="placeholder"><div><strong>EVCTTC Workshop</strong><br>Place your workshop photo at <code>MEV/workshop.jpg</code></div></div>
+</div>
+
+<div class="stats">
+  <div><h3>60%+</h3><p class="am">የቁጠባ ግብ (ግምታዊ)</p><p class="en">Indicative savings target</p></div>
+  <div><h3>150–250 km</h3><p class="am">የርቀት ግብ (እንደ ኪቱ ይለያያል)</p><p class="en">Indicative range, kit-dependent</p></div>
+  <div><h3>140 Hrs</h3><p class="am">የታቀደ የስልጠና መርሃ ግብር</p><p class="en">Proposed training duration</p></div>
+  <div><h3>12 Months</h3><p class="am">የዋስትና ጊዜ በውል የሚረጋገጥ</p><p class="en">Warranty subject to written supplier terms</p></div>
+</div>
+
+<section id="services">
+  <h2 class="st am">ዋና ዋና አገልግሎቶቻችን</h2><h2 class="st en">Our Core Services</h2>
+  <p class="ss am">በመድኃኔ በቀለ ተከላ እና ጥገና (MBIM) ስር የሚተዳደር የኢንጂነሪንግ፣ የተሽከርካሪ ለውጥና የስልጠና ተነሳሽነት።</p>
+  <p class="ss en">An engineering, vehicle-retrofit and technical-training initiative operated by Medhane Bekele Installation and Maintenance (MBIM).</p>
+  <div class="grid">
+    <div class="card"><h3 class="am">1. የተሽከርካሪ ወደ ኤሌክትሪክ መለወጥ</h3><h3 class="en">1. EV Conversion</h3><p class="am">ተስማሚ ታክሲዎችን፣ ቫኖችን፣ ፒካፖችንና የግል መኪናዎችን በተሽከርካሪው ቴክኒክ ሁኔታ መሠረት ወደ ኤሌክትሪክ መቀየር።</p><p class="en">Retrofitting suitable taxis, vans, pickups and passenger vehicles following a technical assessment of each vehicle.</p></div>
+    <div class="card"><h3 class="am">2. የEV ቴክኒክ ስልጠና</h3><h3 class="en">2. EV Technical Training</h3><p class="am">የኤሌክትሪክ ደህንነት፣ የባትሪ አስተዳደር (BMS)፣ ምርመራና የጥገና ተግባራዊ ስልጠና።</p><p class="en">Practical training in electrical safety, battery management systems (BMS), diagnostics and maintenance.</p></div>
+    <div class="card"><h3 class="am">3. መለዋወጫና ድህረ-ሽያጭ</h3><h3 class="en">3. Parts & After-Sales Support</h3><p class="am">የEV ክፍሎች አቅርቦት፣ ምርመራ፣ ጥገናና የቴክኒክ ድጋፍ።</p><p class="en">EV components, diagnostics, maintenance and technical support.</p></div>
+  </div>
+</section>
+
+<section id="kits" style="background:#eef2f6">
+  <h2 class="st am">የመለወጫ ኪት ዓይነቶችና የለውጥ ሂደት</h2><h2 class="st en">EV Conversion Kits & Retrofit Process</h2>
+  <p class="ss am">ከተሽከርካሪው ክብደት፣ የሚፈለገው አፈጻጸምና የባትሪ አቅም ጋር ተዛማጅ ኪት ይመረጣል።</p>
+  <p class="ss en">The appropriate kit is selected according to vehicle weight, required performance and battery capacity.</p>
+  <div class="mgrid"><div class="placeholder">EV conversion diagram<br>Place image at <code>MEV/diagram.jpg</code></div><div class="placeholder">Before / after conversion<br>Place image at <code>MEV/Before-After.jpg</code></div></div>
+  <div class="table-wrap"><table><thead><tr><th>Kit Category</th><th>Target Vehicles</th><th>Indicative Motor Power</th><th>Indicative Battery</th><th>Indicative Range</th></tr></thead><tbody>
+    <tr><td>Type 1: Sedan & Taxi</td><td>Avanza, Vitz, Corolla (subject to assessment)</td><td>15–30 kW</td><td>20–35 kWh</td><td>150–200 km</td></tr>
+    <tr><td>Type 2: Pickup & Van</td><td>Hilux, N7 pickup, minibus (subject to assessment)</td><td>40–60 kW</td><td>40–65 kWh</td><td>180–250 km</td></tr>
+    <tr><td>Type 3: Three-wheeler</td><td>Bajaj / light cargo</td><td>3–7.5 kW</td><td>7–12 kWh</td><td>100–140 km</td></tr>
+  </tbody></table></div>
+  <p class="note">Specifications and driving range are preliminary planning figures, not guaranteed performance. Final configuration requires vehicle inspection, engineering validation and applicable regulatory approval.</p>
+</section>
+
+<section id="calculator">
+  <h2 class="st am">የነዳጅና የኤሌክትሪክ ወጪ ቁጠባ ማስያ</h2><h2 class="st en">Fuel-to-Electric Operating Cost Calculator</h2>
+  <p class="ss am">የተሽከርካሪዎን የቀን ርቀት፣ የነዳጅ ዋጋና የኤሌክትሪክ ታሪፍ በማስገባት ግምታዊ ቁጠባዎን ያስሉ።</p>
+  <p class="ss en">Enter daily distance, fuel price and electricity tariff to estimate potential operating-cost savings.</p>
+  <div class="cwrap">
+    <div class="cin">
+      <label for="vehType">Vehicle type / የተሽከርካሪ ዓይነት</label>
+      <select id="vehType" onchange="applyPreset()"><option value="taxi">Meter Taxi / Sedan</option><option value="pickup">Pickup / Light Van</option><option value="bajaj">3-Wheeler / Bajaj</option></select>
+      <div class="rh"><label for="dailyKm">Daily distance / በቀን (km)</label><span class="rv" id="dailyKmVal">140 km</span></div>
+      <input type="range" id="dailyKm" min="30" max="300" step="10" value="140" oninput="calc()">
+      <div class="rh"><label for="fleetCount">Number of vehicles / ብዛት</label><span class="rv" id="fleetCountVal">1</span></div>
+      <input type="range" id="fleetCount" min="1" max="20" step="1" value="1" oninput="calc()">
+      <label for="fuelPrice">Fuel price per litre (ETB)</label><input type="number" id="fuelPrice" value="110" min="1" step="1" oninput="calc()">
+      <label for="kmPerLiter">Fuel efficiency (km/L)</label><input type="number" id="kmPerLiter" value="11" min="1" step=".5" oninput="calc()">
+      <label for="elecRate">Electricity tariff (ETB/kWh)</label><input type="number" id="elecRate" value="3.5" min="0" step=".1" oninput="calc()">
+      <label for="evKwh100">EV energy use (kWh/100 km)</label><input type="number" id="evKwh100" value="18" min="1" step=".5" oninput="calc()">
+      <label for="serviceSaving">Estimated monthly service saving per vehicle (ETB)</label><input type="number" id="serviceSaving" value="1000" min="0" step="100" oninput="calc()">
+    </div>
+    <div class="cres">
+      <div>
+        <div class="rbox"><span class="lbl">Estimated monthly net operating savings (26 days)</span><strong class="amt" id="mSave">ETB 0</strong></div>
+        <div class="rbox"><span class="lbl">Estimated annual operating savings</span><strong class="amt" id="ySave">ETB 0</strong></div>
+        <div class="rcmp"><div><span>Monthly fuel cost</span><strong id="mFuel">ETB 0</strong></div><div><span>Monthly EV electricity</span><strong id="mEv" style="color:#86efac">ETB 0</strong></div></div>
+      </div>
+      <p class="cnote">Illustrative estimate only. Actual costs depend on vehicle condition, driving style, charging losses, tariff category, battery performance and maintenance requirements. Does not include conversion cost or financing.</p>
+    </div>
+  </div>
+</section>
+
+<section id="training" style="background:#eef2f6">
+  <h2 class="st am">የስልጠና ፕሮግራም (6 ሞጁሎች · 140 ሰዓታት)</h2><h2 class="st en">Proposed Training Curriculum (6 Modules · 140 Hours)</h2>
+  <p class="ss am">30% ንድፈ-ሀሳብና 70% በዎርክሾፕ የተግባር ልምምድ የታቀደ መርሃ ግብር።</p>
+  <p class="ss en">Proposed delivery: 30% classroom theory and 70% supervised workshop practice.</p>
+  <div class="mbox"><div class="placeholder">EVCTTC classroom training photo<br>Place image at <code>MEV/classroom.jpg</code></div></div>
+  <div class="grid">
+    <div class="card"><h3>Modules 1–3: EV Essentials, Electronics & Measurement</h3><p>EV architecture, electrical fundamentals, wiring diagrams, measurement instruments and introductory diagnostics.</p></div>
+    <div class="card"><h3>Modules 4–6: Batteries/BMS, Safety & Retrofit Practice</h3><p>Battery systems, BMS fundamentals, isolation and high-voltage safety procedures, diagnostics and supervised retrofit exercises.</p></div>
+  </div>
+  <p class="note">Training duration, curriculum, certification and instructor qualifications must be confirmed with the relevant accredited training and regulatory bodies before advertising the course as certified.</p>
+</section>
+
+<section id="register">
+  <h2 class="st am">የደንበኛ ጥያቄና የተማሪ ምዝገባ</h2><h2 class="st en">Client Enquiries & Student Registration</h2>
+  <p class="ss am">የተሽከርካሪ ለውጥ ወይም የEV ቴክኒክ ስልጠና ጥያቄዎን ይላኩ።</p>
+  <p class="ss en">Send an enquiry about vehicle conversion or EV technical training.</p>
+  <div class="fgrid">
+    <div class="fcard" id="client-form">
+      <h3>🚗 Client Form: EV Conversion Request</h3><p class="fd">Request a vehicle inspection or conversion proposal.</p>
+      <form action="https://formsubmit.co/medhanebekele5@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="EVCTTC Vehicle Conversion Request"><input type="hidden" name="_captcha" value="true">
+        <label>Full name / Company</label><input type="text" name="Client_Name" placeholder="Full name or organization" required>
+        <label>Phone number</label><input type="tel" name="Client_Phone" placeholder="+251 9..." required>
+        <label>Vehicle make, model and year</label><input type="text" name="Vehicle_Model" placeholder="Toyota Avanza 2017" required>
+        <label>Service requested</label><select name="Service_Type"><option>Full EV Conversion</option><option>Fleet Conversion</option><option>Spare Parts and Diagnostics</option></select>
+        <label>Additional notes</label><textarea name="Client_Notes" rows="3" placeholder="Vehicle quantity, transmission type or questions"></textarea>
+        <button type="submit">Submit Client Request</button>
+      </form>
+    </div>
+    <div class="fcard sc" id="student-form">
+      <h3>🎓 Student Form: EV Training Registration</h3><p class="fd">Register your interest in the proposed EV technical training programme.</p>
+      <form action="https://formsubmit.co/medhanebekele5@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="EVCTTC Student Training Registration"><input type="hidden" name="_captcha" value="true">
+        <label>Student full name</label><input type="text" name="Student_Name" placeholder="Full name" required>
+        <label>Phone number (WhatsApp / Telegram)</label><input type="tel" name="Student_Phone" placeholder="+251 9..." required>
+        <label>Educational / technical background</label><select name="Background"><option>Practicing Auto Mechanic</option><option>TVET Graduate</option><option>Engineering Student or Graduate</option><option>Fleet Technician</option><option>Other</option></select>
+        <label>Preferred schedule</label><select name="Schedule"><option>Weekday</option><option>Evening</option><option>Weekend</option></select>
+        <label>Additional information</label><textarea name="Student_Notes" rows="3" placeholder="Experience or questions"></textarea>
+        <button type="submit">Register for Training</button>
+      </form>
+    </div>
+  </div>
+  <p class="note">Form service note: FormSubmit may require a one-time email activation before submissions are delivered. Test both forms before publishing them publicly. If you prefer, replace this endpoint with your own secure website backend.</p>
+</section>
+
+<section id="faq" style="background:#eef2f6">
+  <h2 class="st am">ተደጋጋሚ ጥያቄዎች</h2><h2 class="st en">Frequently Asked Questions</h2>
+  <details><summary>Can every fuel vehicle be converted?</summary><p>No. Each vehicle must be inspected for chassis condition, weight, drivetrain layout, transmission, brakes, suspension, electrical systems and regulatory suitability.</p></details>
+  <details><summary>How far can a converted vehicle travel?</summary><p>Range depends on battery capacity, vehicle weight, motor/controller configuration, speed, terrain, temperature and driving style. A vehicle-specific estimate is required.</p></details>
+  <details><summary>Do you provide training certification?</summary><p>The proposed programme is subject to confirmation of the curriculum, instructors and accreditation arrangements with the appropriate authorities.</p></details>
+  <details><summary>How do I request a conversion quote?</summary><p>Complete the client enquiry form with your vehicle make, model, year, transmission type and contact number. An inspection is required before a final quotation.</p></details>
+</section>
+
+<section>
+  <div class="mbim-promo">
+    <div><h3>🏭 Medhane Bekele Installation & Maintenance (MBIM)</h3><p>MBIM provides installation, maintenance, commissioning, fabrication, technical consulting and after-sales support. EVCTTC is presented as an MBIM initiative supporting practical engineering solutions and skills development.</p></div>
+    <a class="btn bp" href="https://medibeke.github.io/MBIM" target="_blank" rel="noopener">Visit MBIM Website ↗</a>
+  </div>
+  <div class="cbar">
+    <div><h3>Contact EVCTTC / MBIM</h3><p>Addis Ababa, Ethiopia</p><p>Email: medhanebekele5@gmail.com</p></div>
+    <div class="abtns">
+      <a class="bc" href="mailto:medhanebekele5@gmail.com">Email</a>
+      <a class="bt" href="https://t.me/" target="_blank" rel="noopener">Telegram</a>
+      <a class="bw" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>© <span id="year"></span> EVCTTC | Medhane Bekele Installation & Maintenance (MBIM). All rights reserved.</p>
+  <p>Anything always has a solution.</p>
+</footer>
+<div class="fchat"><a class="bc" href="mailto:medhanebekele5@gmail.com">✉ Email MBIM</a></div>
+
+<script>
+function toggleLang(){
+  const english=document.body.classList.toggle("lang-en");
+  document.getElementById("langToggle").textContent=english?"አማርኛ":"English";
+  document.documentElement.lang=english?"en":"am";
+}
+function fmt(n){return "ETB "+Math.round(n).toLocaleString("en-US");}
+function calc(){
+  const daily=Number(document.getElementById("dailyKm").value)||0;
+  const fleet=Number(document.getElementById("fleetCount").value)||1;
+  const fuelPrice=Number(document.getElementById("fuelPrice").value)||0;
+  const efficiency=Number(document.getElementById("kmPerLiter").value)||1;
+  const elecRate=Number(document.getElementById("elecRate").value)||0;
+  const evUse=Number(document.getElementById("evKwh100").value)||0;
+  const service=Number(document.getElementById("serviceSaving").value)||0;
+  const days=26;
+  const monthlyFuel=(daily/efficiency)*fuelPrice*days*fleet;
+  const monthlyElectric=(daily*evUse/100)*elecRate*days*fleet;
+  const monthlyService=service*fleet;
+  const monthlyNet=monthlyFuel-monthlyElectric+monthlyService;
+  document.getElementById("dailyKmVal").textContent=daily+" km";
+  document.getElementById("fleetCountVal").textContent=fleet;
+  document.getElementById("mFuel").textContent=fmt(monthlyFuel);
+  document.getElementById("mEv").textContent=fmt(monthlyElectric);
+  document.getElementById("mSave").textContent=fmt(monthlyNet);
+  document.getElementById("ySave").textContent=fmt(monthlyNet*12);
+}
+function applyPreset(){
+  const type=document.getElementById("vehType").value;
+  const presets={
+    taxi:{km:140,eff:11,ev:18},
+    pickup:{km:160,eff:8,ev:28},
+    bajaj:{km:100,eff:25,ev:8}
+  };
+  const p=presets[type];
+  document.getElementById("dailyKm").value=p.km;
+  document.getElementById("kmPerLiter").value=p.eff;
+  document.getElementById("evKwh100").value=p.ev;
+  calc();
+}
+document.getElementById("year").textContent=new Date().getFullYear();
+calc();
+</script>
+</body>
+</html>
